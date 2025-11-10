@@ -1,0 +1,172 @@
+.our--service-item {
+  @apply grid items-center;
+}
+.content--heading {
+  @apply mb-4 font-bold font-heading text-xl;
+  color: #19747e;
+}
+
+.why--us-item {
+  @apply flex flex-col;
+}
+.why--us-item .image--wrapper {
+  @apply w-14 h-14;
+}
+.why--us-item .title,
+.deal--process-item .title {
+  @apply text-lg font-semibold mt-5;
+}
+
+.deal--process-item .title {
+  @apply text-2xl;
+  color: #19747e;
+}
+.deal--process-item .image--wrapper {
+  @apply rounded-full px-4 w-20 h-20 flex justify-center items-center border shadow-sm bg-white;
+  /* background-color: rgba(209, 232, 226, 1); */
+  border-color: rgba(209, 232, 226, 1);
+}
+.deal--process-item .image--wrapper img {
+  @apply inset-0 mx-auto;
+  max-width: 65%;
+}
+.deal--process-item .content {
+  @apply mt-5 pl-2.5;
+}
+.team--author-experience {
+  @apply grid grid-cols-3 lg:grid-cols-4 gap-4 mt-4;
+}
+
+.team--author-experience .image--wrapper {
+  @apply aspect-video relative mb-0;
+}
+.deal--item .image--wrapper {
+  @apply aspect-video relative mb-0;
+}
+.deal--item .deal--item-inner {
+  @apply border-2 border-gray-300 p-12 py-5 text-center;
+}
+.deal--item span {
+  @apply font-bold;
+}
+
+.table small {
+  @apply italic font-medium;
+}
+.table p {
+  @apply mb-0;
+}
+.table--header,
+.table--row {
+  @apply grid gap-2.5 md:border-b md:border-gray-300;
+}
+.table--header {
+  @apply uppercase font-medium hidden md:grid;
+  background-color: rgba(209, 232, 226, 0.35);
+}
+.table--header p {
+  @apply text-base;
+}
+.table--row p,
+.table--row ul {
+  @apply font-normal;
+  font-size: 16.5px;
+  line-height: 1.6;
+}
+.table--row strong {
+  @apply font-semibold;
+}
+.table.type--five-col,
+.table.type--four-col {
+  @apply grid;
+}
+.table.type--five-col .table--header,
+.table.type--five-col .table--row {
+  @apply grid-cols-1 md:grid-cols-5;
+}
+.table.type--four-col .table--header,
+.table.type--four-col .table--row {
+  @apply grid-cols-1 md:grid-cols-4;
+}
+.table.type--four-col.with-extend--last .table--header,
+.table.type--four-col.with-extend--last .table--row {
+  @apply md:grid-cols-6;
+}
+.table.type--four-col.with-extend--last .table--cell {
+  @apply md:col-span-1;
+}
+.table.type--four-col.with-extend--last .table--header {
+  @apply items-center;
+}
+.table.type--four-col.with-extend--last .table--header > .item:last-child,
+.table.type--four-col.with-extend--last .table--row > .table--cell:last-child {
+  @apply md:col-span-3;
+}
+.table--row .table--cell,
+.table--header .item {
+  @apply p-3 md:border-r md:border-gray-300;
+}
+.table--header {
+  @apply md:border-t md:border-gray-300;
+}
+.table--row .table--cell:first-child,
+.table--header .item:first-child {
+  @apply md:border-l md:border-gray-300;
+}
+
+.port--text strong {
+  @apply font-semibold;
+}
+.port--text p {
+  font-size: 1.025rem;
+  line-height: 1.82222;
+}
+.port--text p,
+.port--text ul,
+.port--text ol {
+  @apply pb-3.5;
+}
+.port--text ul,
+.port--text ol {
+  @apply list-disc ml-6;
+}
+.port--text ul li,
+.port--text ol li {
+  @apply pb-2 font-normal;
+}
+.port--text ul ul {
+  @apply pb-0;
+}
+.port--text a {
+  @apply underline underline-offset-8 decoration-2 font-medium;
+  color: var(--primary);
+}
+
+@screen md {
+  .our--service-item {
+    @apply grid-cols-2;
+  }
+  /* .our--service-item .service--content {
+    @apply col-span-2;
+  } */
+  .content--heading {
+    @apply text-2xl;
+  }
+
+  .why--us-item .image--wrapper {
+    @apply w-20 h-20;
+  }
+}
+
+@media screen and (max-width: 768px) {
+  .table--row {
+    @apply border border-gray-300;
+  }
+  .table--row .table--cell {
+    @apply py-1;
+  }
+
+  .deal--item .deal--item-inner {
+    font-size: 14.5px;
+  }
+}

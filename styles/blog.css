@@ -1,0 +1,47 @@
+.post {
+  @apply m-0;
+}
+.single-post-item {
+  @apply overflow-hidden p-6 border;
+  border-radius: 20px;
+}
+
+.post-thumbnail-wrapper {
+  @apply w-full relative;
+}
+.post-thumbnail {
+  @apply overflow-hidden mb-5 aspect-video relative;
+  border-radius: 20px;
+}
+
+.single-post-item .post-meta {
+  @apply flex flex-col justify-between items-start gap-2.5 md:items-center md:flex-row;
+}
+.single-post-item .post-categories {
+  @apply flex gap-2;
+}
+.post-categories .post-category {
+  @apply rounded-3xl border py-1 px-6 md:py-1.5 inline-block tracking-wider text-base;
+}
+
+.single-post-item .post-date {
+  @apply text-base;
+}
+
+.single-post-item .entry-title {
+  @apply text-2xl md:text-3xl font-bold mt-2.5;
+}
+.single-post-item .post-content p {
+  @apply mb-7 text-base;
+}
+
+.post-read-more {
+  @apply mt-4;
+}
+.post-read-more a {
+  @apply inline-flex items-center capitalize gap-3 font-bold px-8 py-2 rounded-full;
+}
+
+.single-post-item .entry-title:hover {
+  color: #19747e;
+}

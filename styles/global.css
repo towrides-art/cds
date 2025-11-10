@@ -1,0 +1,56 @@
+@tailwind utilities;
+
+:root {
+  --background: #ffffff;
+  --foreground: #171717;
+  --header-height: 101px;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #0a0a0a;
+    --foreground: #ededed;
+  }
+}
+
+body {
+  color: var(--foreground);
+  background: var(--background);
+  font-family: Arial, Helvetica, sans-serif;
+  @apply font-sans font-medium;
+  font-size: 1.125rem;
+  line-height: 1.82222;
+  counter-reset: listitem;
+}
+
+@layer utilities {
+  a {
+    transition: color 0.25s ease-in-out, background-color 0.25s ease-in-out,
+      border-color 0.25s ease-in-out;
+  }
+
+  .link {
+    @apply inline-flex;
+  }
+
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  .app-container {
+    @apply container mx-auto px-4 h-full;
+  }
+
+  .image--wrapper {
+    @apply relative;
+  }
+
+  p {
+    font-size: 1.125rem;
+    line-height: 1.82222;
+  }
+
+  ul:not(.menu) {
+    @apply mx-2.5 list-disc;
+  }
+}

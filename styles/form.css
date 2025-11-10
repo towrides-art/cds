@@ -1,0 +1,29 @@
+.form {
+  @apply w-full;
+}
+
+input,
+textarea {
+  @apply w-full ring-0 text-base resize-none;
+  outline: none;
+}
+
+.form--group {
+  @apply mb-7;
+}
+
+.form label {
+  @apply uppercase font-bold text-base;
+  letter-spacing: 0.08em;
+  line-height: 1.3;
+}
+
+.form input,
+.form textarea {
+  @apply border-b-2 py-2;
+  min-height: 37px;
+  border-color: #111;
+}
+.form textarea {
+  height: 121px;
+}

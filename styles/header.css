@@ -1,0 +1,114 @@
+/* Brand */
+.brand--link {
+  @apply h-full flex items-center;
+}
+.brand--image-wrapper {
+  @apply h-full;
+  width: 239px;
+  height: 75px;
+}
+.brand--image {
+  @apply h-full;
+  aspect-ratio: 833/261;
+}
+
+/* Menu Toggle */
+.menu--toggle {
+  @apply relative inline-block leading-none h-full;
+}
+.m--lines {
+  @apply relative block w-10;
+  height: 7px;
+}
+.m--line {
+  position: absolute;
+  left: 0;
+  height: 1px;
+  width: 100%;
+  background-color: currentColor;
+  transition: top 0.15s ease, transform 0.3s ease;
+}
+
+.m--line.line--1 {
+  @apply top-0;
+}
+.m--line.line--2 {
+  top: 6px;
+}
+
+/* Header */
+#header {
+  height: var(--header-height);
+}
+.header--fixed .header {
+  @apply fixed top-0 left-0 z-20 w-full;
+}
+.header .header--inner {
+  @apply relative py-2.5 px-10 h-full justify-between items-center;
+}
+.header .header--inner .header--wrap {
+  @apply flex w-full h-full justify-between items-center;
+}
+.header .header--inner .nav {
+  @apply mx-auto h-full;
+}
+.header .header--inner .nav > ul.menu {
+  @apply relative flex items-center h-full whitespace-nowrap;
+}
+.header .header--logo,
+.header .header--navigation {
+  @apply h-full;
+}
+.nav > ul.menu > li {
+  @apply h-full mx-3;
+}
+.nav > ul.menu > li:first-child {
+  @apply ml-0;
+}
+
+/* Sticky */
+.header--fixed.header--sticky .header {
+  @apply z-50 bg-white/95;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.11);
+  -webkit-box-shadow: 0 1px 3px rgba(0, 0, 0, 0.11);
+  -moz-box-shadow: 0 1px 3px rgba(0, 0, 0, 0.11);
+  -webkit-transition: 0.5s ease;
+  -moz-transition: 0.5s ease;
+  -ms-transition: 0.5s ease;
+  -o-transition: 0.5s ease;
+  transition: 0.5s ease;
+}
+
+/* Navigation */
+#main--navigation {
+  @apply hidden;
+}
+.menu--link {
+  @apply font-bold relative h-full flex uppercase items-center;
+  font-size: 17px;
+  letter-spacing: 0.05em;
+  line-height: 28px;
+}
+
+/* Hover Effect */
+.menu--toggle:hover .m--line {
+  animation: animate-draw 0.9s cubic-bezier(0.57, 0.39, 0, 0.86) 1 forwards;
+}
+.menu--toggle:hover .m--line:nth-of-type(2) {
+  animation-delay: 0.1s;
+}
+
+@screen lg {
+  #main--navigation {
+    @apply flex;
+  }
+  .menu--toggle {
+    @apply hidden;
+  }
+}
+
+@media screen and (max-width: 640px) {
+  .header .header--inner {
+    @apply px-4;
+  }
+}

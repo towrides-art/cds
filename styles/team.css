@@ -1,0 +1,32 @@
+.team--item {
+  @apply relative;
+}
+.team--item .image--wrapper {
+  @apply flex justify-center mb-2.5;
+}
+.team--image {
+  @apply relative;
+  width: 292px;
+  height: 368px;
+}
+.team--author .author--name {
+  @apply font-bold text-2xl;
+  color: #19747e;
+}
+.team--author .author--title {
+  @apply font-bold;
+}
+.team--author .author--expertise {
+  @apply text-base;
+}
+.team--author .author--location {
+  @apply text-black/75 inline-block ml-2 pl-2 relative;
+}
+.team--author .author--location::before {
+  @apply absolute content-[''] h-full w-0.5 left-0;
+  background-color: #e2e2e2;
+}
+.team--author-content {
+  @apply mt-4 p-5 border-t border-b;
+  border-color: #a9d6e5;
+}

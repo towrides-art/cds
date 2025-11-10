@@ -1,0 +1,9 @@
+.footer--bottom {
+  @apply border-t;
+  border-color: #e2e2e2;
+}
+
+.copyright {
+  @apply text-base py-3.5 text-center;
+  color: #19747e;
+}

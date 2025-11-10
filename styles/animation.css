@@ -1,0 +1,12 @@
+@keyframes animate-draw {
+  0%,
+  100% {
+    clip-path: inset(-2px -2px);
+  }
+  42% {
+    clip-path: inset(-2px -2px -2px 100%);
+  }
+  43% {
+    clip-path: inset(-2px 100% -3px -2px);
+  }
+}

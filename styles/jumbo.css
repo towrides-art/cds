@@ -1,0 +1,66 @@
+.jumbo {
+  @apply relative;
+}
+.jumbo .jumbo--inner {
+  @apply h-full w-full pb-8 relative z-10;
+  padding-top: 128px;
+}
+
+.jumbo--content-wrap {
+  @apply text-center px-4 max-w-2xl mx-auto;
+}
+.jumbo--page .jumbo--content-wrap {
+  @apply max-w-5xl;
+}
+.jumbo--subtitle {
+  @apply mt-3.5;
+}
+.jumbo--subtitle .jumbo--text {
+  @apply text-lg text-black/75 leading-relaxed;
+}
+
+/* Divider */
+.triangle--show {
+  @apply block relative z-10;
+}
+.triangle--show .path--1 {
+  fill: #a9d6e5;
+  stroke: #a9d6e5;
+}
+.triangle--show .path--2 {
+  fill: #19747e;
+  stroke: #19747e;
+}
+.jumbo + .section--divider {
+  @apply relative z-10 left-0;
+}
+
+/* Background Drop */
+.background--drop,
+.background--drop::before {
+  @apply absolute content-[''] w-full h-full inset-0;
+}
+.jumbo .background--drop {
+  background-color: #a9d6e5;
+}
+/* .jumbo .background--drop::before {
+  background: hsla(0, 0%, 99%, 0.7);
+} */
+
+@screen md {
+  .jumbo .jumbo--inner {
+    @apply pb-16;
+    padding-top: 176px;
+  }
+  .jumbo .jumbo--page {
+    @apply pt-24;
+  }
+  .jumbo--subtitle .jumbo--text {
+    @apply text-xl;
+  }
+}
+@screen lg {
+  .jumbo .jumbo--inner {
+    @apply pb-20;
+  }
+}

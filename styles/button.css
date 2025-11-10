@@ -1,0 +1,34 @@
+.btn {
+  @apply py-2.5 px-16 border inline-flex font-bold;
+  transition:
+    color 0.25s ease-in-out,
+    background-color 0.25s ease-in-out,
+    border-color 0.25s ease-in-out;
+  letter-spacing: 0.08em;
+}
+
+.btn--rounded {
+  @apply rounded-full;
+}
+
+.btn--primary {
+  @apply text-white;
+  border-color: #19747e;
+  background-color: #19747e;
+}
+
+.btn--uppercase {
+  @apply uppercase;
+}
+
+.read-more {
+  @apply inline-flex items-center text-white text-sm px-3.5 py-1.5 mt-2.5 gap-1.5 rounded-sm;
+  border-color: #19747e;
+  background-color: #19747e;
+}
+
+/* Hover */
+.btn--primary:hover {
+  @apply bg-transparent;
+  color: #19747e;
+}

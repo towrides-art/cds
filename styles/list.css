@@ -1,0 +1,71 @@
+.list strong {
+  @apply inline;
+}
+.list li {
+  @apply relative;
+}
+
+/* Style One */
+.list.style--1 {
+  @apply list-none;
+}
+.list.style--1 li {
+  @apply flex gap-3;
+  font-size: 1.29rem;
+  line-height: 1.95rem;
+}
+.list.style--1 li:not(:last-child) {
+  @apply pb-2.5;
+}
+.list.style--1 .icon {
+  @apply mt-1.5;
+}
+.list.style--1 .icon .path-arrow {
+  fill: #19747e;
+  stroke: #19747e;
+}
+
+.list.no-style {
+  @apply list-none;
+}
+
+/* Numbered List */
+.list.style--numbered {
+  @apply list-none grid gap-4;
+}
+.list.style--numbered li {
+  display: grid;
+  grid-template-areas:
+    "marker title"
+    ".      text ";
+  grid-template-rows: repeat(2, min-content);
+  grid-template-columns: max-content minmax(0, auto);
+  @apply font-semibold text-black/85;
+}
+.list.style--numbered li::before {
+  @apply pr-1 mr-2 mt-3;
+  font-weight: 600;
+  font-size: 14px;
+  line-height: 1.6em;
+  letter-spacing: 0.4em;
+  text-transform: uppercase;
+  font-family: Montserrat, sans-serif;
+  color: #19747e;
+  /* content: "0" counter(listitem); */
+  content: "";
+  counter-increment: listitem;
+  -webkit-border-radius: 0.375rem;
+  border-radius: 0.375rem;
+  height: 0.45rem;
+  width: 0.45rem;
+  background-color: rgba(25, 116, 126, 0.85);
+}
+
+@screen md {
+  .list.style--numbered {
+    @apply gap-10 grid-cols-2;
+  }
+  .list.style--numbered li {
+    @apply text-xl;
+  }
+}

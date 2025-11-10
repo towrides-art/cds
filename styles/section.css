@@ -1,0 +1,62 @@
+.section {
+  @apply py-6 relative;
+}
+.section.type--divider {
+  @apply py-24 mb-12;
+}
+.section--inner {
+  @apply relative z-20;
+}
+.section--header {
+  @apply mb-4;
+}
+.section--header .sub--title {
+  /* @apply -mt-2; */
+  color: #19747e;
+  font-size: 1.445rem;
+}
+
+/* Centered */
+.type--centered .section--header {
+  @apply text-center;
+}
+
+/* Background */
+.section.bg--alt {
+  background-color: rgba(209, 232, 226, 0.35);
+}
+
+/* Divider */
+.divider {
+  @apply absolute content-[''] w-full h-full inset-0;
+}
+.divider--style-1 {
+  /* @apply bg-slate-100; */
+  background-color: rgb(230, 241, 247);
+  -webkit-transform: skew(0, -2.76deg) translateY(calc(50vw / 12));
+  -ms-transform: skew(0, -2.76deg) translateY(calc(50vw / 12));
+  transform: skew(0, -2.76deg) translateY(calc(50vw / 12));
+}
+
+@screen md {
+  .section {
+    @apply py-12;
+  }
+  .section.type--divider {
+    @apply pt-40 pb-10 mb-28;
+  }
+  .section--header {
+    @apply mb-10;
+  }
+  /* Centered */
+  .type--centered .section--header {
+    @apply max-w-2xl mx-auto;
+  }
+}
+
+@media screen and (max-width: 767px) {
+  .section--header .sub--title {
+    font-size: 1.29rem;
+    @apply leading-tight;
+  }
+}
