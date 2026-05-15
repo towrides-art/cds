@@ -3,13 +3,17 @@ import Link from "next/link";
 import { ArrowRightIcon } from "@sanity/icons";
 
 // Data client
-import { client } from "@/lib/sanity";
+import { client, hasSanityConfig } from "@/lib/sanity";
 
 // Custom components
 import ContactForm from "@/components/client/form/contact";
 import { imageUrlFor } from "@/lib/helpers";
 
 async function getPosts() {
+  if (!hasSanityConfig || !client) {
+    return [];
+  }
+
   const posts = await client.fetch(
     `*[_type == "post"]{_id, title, slug, excerpt, mainImage, publishedAt, "author": author->name, categories[]->{_id, title, slug}}`
   );

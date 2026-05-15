@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { PortableText } from "@portabletext/react";
-import { client } from "@/lib/sanity";
+import { client, hasSanityConfig } from "@/lib/sanity";
 import ContactForm from "@/components/client/form/contact";
 import PortableImageComponent from "@/components/portable-text/image";
 
@@ -9,7 +9,7 @@ export const dynamic = 'force-static';
 
 export async function generateStaticParams() {
   try {
-    if (!process.env.NEXT_PUBLIC_SANITY_PROJECT_ID || !process.env.NEXT_PUBLIC_SANITY_DATASET) {
+    if (!hasSanityConfig || !client) {
       return [];
     }
     
@@ -34,6 +34,10 @@ export async function generateStaticParams() {
 export const dynamicParams = false;
 
 async function getPost(slug) {
+  if (!hasSanityConfig || !client) {
+    return null;
+  }
+
   const posts = await client.fetch(
     `*[_type == "post" && slug.current == '${slug}']{_id, title, slug, excerpt, mainImage, publishedAt, body, "author": author->name, categories[]->{_id, title, slug}}`
   );
@@ -42,6 +46,33 @@ async function getPost(slug) {
 
 export default async function Blog({ params }) {
   const post = await getPost(params.slug);
+  if (!post) {
+    return (
+      <>
+        <section className="section jumbo">
+          <div className="background--drop"></div>
+          <div className="jumbo--inner jumbo--page">
+            <div className="app-container">
+              <div className="jumbo--content-wrap">
+                <div className="jumbo--header">
+                  <h1 className="title">{`Blog`}</h1>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+        <main>
+          <section className="section type--centered" id="our-services">
+            <div className="section--inner">
+              <div className="app-container">
+                <h3>{`No blog posts found.`}</h3>
+              </div>
+            </div>
+          </section>
+        </main>
+      </>
+    );
+  }
   return (
     <>
       <section className="section jumbo">
