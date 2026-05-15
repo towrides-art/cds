@@ -29,6 +29,19 @@
   @apply list-none;
 }
 
+/* News grid */
+.news-grid {
+  @apply grid gap-6 md:grid-cols-2 items-stretch;
+}
+
+.news-item {
+  @apply flex flex-col items-start text-left gap-4 h-full justify-between;
+}
+
+.news-item p {
+  @apply text-base leading-relaxed;
+}
+
 /* Numbered List */
 .list.style--numbered {
   @apply list-none grid gap-4;

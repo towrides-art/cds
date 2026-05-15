@@ -2063,8 +2063,36 @@ export default function Home() {
                 </div>
               </div>
               <div>
-                <ul className="list no-style">
-                  <li className="text-center">
+                <ul className="list no-style news-grid">
+                  <li className="news-item">
+                    <p>{`Cantargia announces the acquisition of its CAN10/IL1RAP immunology program by Otsuka Pharmaceutical.`}</p>
+                    <Link
+                      href={`https://cantargia.com/en/press-releases/cantargia-announces-the-acquisition-of-its-can10-il1rap-immunology-program-by-otsuka-pharmaceutical`}
+                      target={`_blank`}
+                      className="read-more"
+                    >
+                      {`Read More`} {" "}
+                      <span>
+                        <svg
+                          xmlns="http://www.w3.org/2000/svg"
+                          width="19"
+                          height="19"
+                          viewBox="0 0 24 24"
+                          fill="none"
+                          stroke="currentColor"
+                          strokeWidth="2"
+                          strokeLinecap="round"
+                          strokeLinejoin="round"
+                        >
+                          <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+                          <path d="M5 12l14 0" />
+                          <path d="M13 18l6 -6" />
+                          <path d="M13 6l6 6" />
+                        </svg>
+                      </span>
+                    </Link>
+                  </li>
+                  <li className="news-item">
                     <p>{`Qilu has acquired Minghui's MHB088C, a B7-H3-targeting ADC, for an upfront payment of $39 million.`}</p>
                     <Link
                       href={`https://www.oncologypipeline.com/apexonco/qilu-nabs-new-b7-h3-contender`}
